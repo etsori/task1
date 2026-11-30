@@ -64,8 +64,6 @@ int is_triangle_valid(const double a, const double b, const double c);
  * @return 0 при успешном завершении, иначе 1
  */
 int main() {
-    int choice = 0;
-
     printf("Введите x1: ");
     double x1 = input_coordinate();
 
@@ -98,11 +96,8 @@ int main() {
     printf("%d - Найти площадь\n", AREA);
     printf("%d - Найти и периметр, и площадь\n", BOTH);
     printf("Ваш выбор: ");
-
-    if (scanf("%d", &choice) != 1) {
-        printf("Ошибка: Неверный ввод пункта меню.\n");
-        return 1;
-    }
+    int choice = 0;
+    scanf("%d", &choice);
 
     switch ((enum TriangleOperation) choice) {
         case PERIMETER:
@@ -123,7 +118,7 @@ int main() {
 }
 
 
-double get_side_length(double x1, double y1, double x2, double y2) {
+double get_side_length(const double x1, const double y1, const double x2, const double y2) {
     return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2));
 }
 
