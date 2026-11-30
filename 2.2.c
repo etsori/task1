@@ -1,6 +1,7 @@
 #include <stdio.h>
+#include <float.h>
 #include <math.h>
-#include <stdlib.h> 
+#include <stdlib.h>
 
 /**
  * @brief Считывает с клавиатуры значение с плавающей точкой
@@ -32,7 +33,7 @@ int main() {
     double x = sendValue();
     const double a = 1.6;
 
-    if (fabs(x - a) < 1e-9) {
+    if (fabs(x - a) < DBL_EPSILON) {
         printf("x равен a. Такое невозможно\n");
         return 0;
     }
@@ -40,7 +41,7 @@ int main() {
     if (x > a) {
         double F1 = Function1(x, a);
         printf("Результат: %lf\n", F1);
-    } else if (x < a) {
+    } else {
         double F2 = Function2(x, a);
         printf("Результат: %lf\n", F2);
     }
