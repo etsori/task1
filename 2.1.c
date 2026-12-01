@@ -30,7 +30,7 @@ double input_coordinate();
  * @param y2 Координата Y второй точки
  * @return Расстояние между точками в виде double
  */
-double get_side_length(double x1, double y1, double x2, double y2);
+double get_side_length(const double x1, const double y1, const double x2, const double y2);
 
 /**
  * @brief Вычисляет периметр треугольника по длинам трех сторон
