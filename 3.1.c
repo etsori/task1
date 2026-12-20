@@ -51,11 +51,11 @@ int main()
     double step = getValue("Enter step: ");
     checkStep(step);
     checkSegment(xbegin,xend);
-    for (double x = xbegin; x < xend + step; x += step)
+     for (double x = xbegin; x <= xend + DBL_EPSILON; x += step)
     {
         if (isOOF(x))
         {
-            printf("x = %lf, y = %lf\n",x, getY(x));
+            printf("x = %lf, y = %lf\n", x, getY(x));
         }
         else
         {
