@@ -37,7 +37,7 @@ void checkStep(const double step);
 void checkE(const double e);
 
 /**
- * @brief Проверяет, что begin <= end
+ * @brief Проверяет корректность интервала и его попадание в область сходимости [-2; 0]
  * @param begin - начало интервала
  * @param end - конец интервала
  */
@@ -49,13 +49,12 @@ void checkSegment(const double begin, const double end);
  */
 int main()
 {
-    printf("Введите начало интервала:\n");
+    printf("Введите начало интервала (не меньше -2):\n");
     const double begin = getDouble();
-    printf("Введите конец интервала:\n");
+    printf("Введите конец интервала (не больше 0):\n");
     const double end = getDouble();
     printf("Введите шаг интервала:\n");
     const double step = getDouble();
-
     checkStep(step);
     checkSegment(begin, end);
 
@@ -77,7 +76,7 @@ double getDouble()
     double val = 0.0;
     if (scanf("%lf", &val) != 1)
     {
-        printf("Ошибка\n");
+        printf("Ошибка!!!\n");
         exit(1);
     }
     return val;
@@ -94,14 +93,12 @@ double S(const double x, const double e)
     double a = -t;
     double s = a;
     int n = 2;
-
-    while (fabs(a) > e )
+    while (fabs(a) > e)
     {
         a = -a * t * (n - 1) / n;
         s += a;
         n++;
     }
-
     return s;
 }
 
@@ -109,15 +106,16 @@ void checkStep(const double step)
 {
     if (step <= 0)
     {
-        printf("Ошибка\n");
+        printf("Ошибка!!!\n");
         exit(1);
     }
 }
+
 void checkSegment(const double begin, const double end)
 {
-    if (begin > end)
+    if (begin > end || begin < -2.0 || end > 0.0)
     {
-        printf("Ошибка\n");
+        printf("Ошибка!!!\n");
         exit(1);
     }
 }
@@ -126,8 +124,7 @@ void checkE(const double e)
 {
     if (e <= 0)
     {
-        printf("Ошибка\n");
+        printf("Ошибка!!!\n");
         exit(1);
     }
 }
-
