@@ -97,7 +97,10 @@ int main() {
     printf("%d - Найти и периметр, и площадь\n", BOTH);
     printf("Ваш выбор: ");
     int choice = 0;
-    scanf("%d", &choice);
+    if (scanf("%d", &choice) != 1) {
+        printf("\nОшибка: Введено не число.\n");
+        return 1;
+    }
 
     switch ((enum TriangleOperation) choice) {
         case PERIMETER:
