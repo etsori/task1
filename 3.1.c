@@ -5,13 +5,45 @@
 #include <float.h>
 #include <stdbool.h>
 
-
+/**
+ * @brief Запрашивает у пользователя вещественное число и проверяет корректность ввода.
+ * @param message
+ * @return Введённое пользователем число типа double.
+ */
 double getValue(const char* message);
+
+/**
+ * @brief Проверяет, что шаг табуляции положительный. Завершает программу при ошибке.
+ * @param step Шаг изменения аргумента.
+ */
 void checkStep(const double step);
+
+/**
+ * @brief Проверяет корректность границ отрезка (начало не больше конца).
+ * @param xbegin Начало отрезка.
+ * @param xend Конец отрезка.
+ */
 void checkSegment(const double xbegin,const double xend);
+
+/**
+ * @brief Проверяет, входит ли точка x в область определения функции (x != 1.2).
+ * @param x Значение аргумента.
+ * @return true, если функция определена в точке x, иначе false.
+ */
 bool isOOF(const double x);
+
+/**
+ * @brief Вычисляет значение функции y(x) = 3x - 14 + e^x - e^(-x).
+ * @param x Значение аргумента.
+ * @return Вычисленное значение функции.
+ */
 double getY(const double x);
 
+
+/**
+ * @brief Точка входа в программу
+ * @return 0 при успешном завершении, иначе 1
+ */
 int main()
 {
     double xbegin = getValue("Enter segment start: ");
