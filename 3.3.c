@@ -63,7 +63,7 @@ int main()
     checkE(e);
 
     printf("x\t\t\tY\t\t\ts\n");
-    for (double x = begin; x <= end + DBL_EPSILON; x += step)
+    for (double x = begin; x <= end + FLT_EPSILON; x += step)
     {
         printf("%lf\t\t%lf\t\t%lf\n", x, Y(x), S(x, e));
     }
@@ -87,17 +87,15 @@ double Y(const double x)
     return log(1.0 / (2.0 + 2.0 * x + x * x));
 }
 
-double S(const double x, const double e)
-{
+double S(const double x, const double e) {
     const double t = (1.0 + x) * (1.0 + x);
     double a = -t;
-    double s = a;
-    int n = 2;
-    while (fabs(a) > e)
-    {
-        a = -a * t * (n - 1) / n;
+    double s = 0.0;
+    int n = 1;
+    while (fabs(a) >= e) {
         s += a;
         n++;
+        a = -a * t * (n - 1) / n;
     }
     return s;
 }
