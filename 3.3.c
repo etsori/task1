@@ -92,7 +92,7 @@ double S(const double x, const double e) {
     double a = -t;
     double s = 0.0;
     int n = 1;
-    while (fabs(a) >= e) {
+    while (fabs(Y(x)) - s >= e) {
         s += a;
         n++;
         a = -a * t * (n - 1) / n;
